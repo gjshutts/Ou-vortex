@@ -1,12 +1,12 @@
 """Dry rotational Ou front: tip launch, front ODEs, and outer shooting.
 
-Reference: MATLAB/solve_zeroPV_vortex_front version used in paper.m.
+Reference implementation of the zero-PV vortex front shooting method.
 Uses physical z, with lids at 0 and 1, and R = -1/(2*r**2).
 No finite outer wall is imposed. All public inputs are scalar numbers.
 
 The default integrator is an adaptive Dormand--Prince RK45 method, written
 using the standard library. Optional method='BDF' uses scipy.integrate;
-it is the stiff alternative to MATLAB's ode15s, not the same algorithm.
+A stiff integration method is available as an alternative to the standard integrator.
 """
 
 from math import exp, expm1, fsum, isfinite, log1p, sqrt
@@ -242,7 +242,7 @@ def solve_zero_pv_vortex_front(alpha, b0, Zlo, Zhi, dZ_launch=1e-5, *,
                                tip_tolerance=1e-8, verbose=True, **integration_options):
     """Shoot on tip height until the two non-frontal lid radii agree.
 
-    Returns (shot, sol), mirroring MATLAB's two outputs. The initial bracket
+    Returns the shooting result and the integrated solution. The initial bracket
     must straddle a root. Invalid or incomplete integrations raise an error.
     """
     if not 0 < Zlo < Zhi < 1:
