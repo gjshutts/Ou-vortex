@@ -7,8 +7,8 @@ from mass_integration import annular_column_mass
 def generate_initial_state(n, r_inner, r_outer, bm0, alpha, H0=0.75, rho_s=1.0):
     """Uniform-in-r initial annuli; Q=r_center**4/4, bm=bm0*exp(-alpha*Q).
 
-    The offset seed is the dry-derived construction used in our Mathematica
-    model. It is only a numerical starting guess, not a moist equilibrium.
+    The offset seed is constructed from the analytical initial-state solution.
+    ”It is only a numerical starting guess, not a moist equilibrium.
     Each annulus initially spans the entire physical unit-depth column.
     """
     if not isinstance(n, int) or isinstance(n, bool) or n < 1:
