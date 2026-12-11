@@ -1,7 +1,7 @@
 """Q-surface reconstruction for the dry Ou ODE solution (standard library).
 
 Every surface is evaluated analytically below its lid/front termination point.
-Monotone cubic interpolation follows the MATLAB 'pchip' convention. The true
+Monotone piecewise cubic Hermite interpolation is used. The true
 tip and the three warmup points are included, filling the tiny launch interval.
 No geometric-model polygons enter this reconstruction.
 """
