@@ -160,7 +160,7 @@ def panel(fig,data,left,top,width,depth,velocity=False):
     xy=lambda r,z:(left+r/4.2*width,top+(1-z)*depth)
     fig.text(left+width/2,top-20,f"{'Tangential velocity v' if velocity else 'Buoyancy b'}; b0 = {b0:g}",19)
     fig.clip(left,top,width,depth)
-    # Grid values are pixel centres, as in MATLAB imagesc. Clip their half-pixel
+    # Grid values represent pixel centres. Clip their half-pixel
     # extensions at the physical domain boundary rather than shifting centres.
     dx,dy=width/(data['nr']-1),depth/(data['nz']-1)
     fig.image(left-dx/2,top-dy/2,width+dx,depth+dy,
