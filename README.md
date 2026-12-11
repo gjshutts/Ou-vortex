@@ -18,8 +18,8 @@ in the supplied examples are nondimensional.
 2. **Geometric element model:** a mass-constrained equilibrium constructed from
    the upper envelope of pressure planes in transformed coordinates.
 
-Both core solvers use only Python's standard library. MATLAB and Mathematica
-are not required. The geometric solver also contains optional moist
+Both core solvers use only Python's standard library.  
+The geometric solver also contains optional moist
 amplification and static density weighting; the paper comparison cases
 supplied here are **dry and incompressible**.
 
