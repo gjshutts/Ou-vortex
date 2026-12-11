@@ -11,7 +11,7 @@ The inner radius r0 is positive; r = 0 is outside this coordinate system.
 import math
 
 # A tuple is an ordered collection of values: here c0, c1 and c2.
-# These are the unnormalised polynomial coefficients from Mathematica.
+# These are the unnormalised polynomial coefficients used in the coordinate transformation.
 DEFAULT_COEFFICIENTS = (1.0, 0.548584, 4.273361)
 DRY_COEFFICIENTS = (1.0, 0.0, 0.0)
 
@@ -138,7 +138,7 @@ def mass_metric(R, Zhat, r0=0.095, coefficients=DEFAULT_COEFFICIENTS,
 
     Axisymmetric volume is 2*pi*r*dr*dz. Since dr/dR=r**3 and
     dz/dZhat=1/A, J = 2*pi*r**4*rho0/A.
-    This equals pi*W/[2*(Rinf-R)**2] in the Mathematica formulation.
+    This equals piW/[2(Rinf-R)**2] in the transformed-coordinate formulation.
     """
     r = r_from_R(R, r0)
     W = vertical_mass_weight(Zhat, coefficients, H0, rho_s)
