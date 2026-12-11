@@ -1,4 +1,4 @@
-"""Analytical limits and numerical checks, independent of MATLAB execution."""
+"""Analytical limits and numerical consistency checks for the front solver."""
 
 import math
 import unittest
